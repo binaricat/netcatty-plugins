@@ -173,13 +173,44 @@ def build(registry_ref, output, fetcher=fetch_source, package_fetcher=None, avat
                             'Icon pin must match declared package icon')
             item = {k:e[k] for k in ('id','version','repository','commit')}
             item.update({'readme':None,'iconLight':None,'iconDark':None,'avatar':None,'artifact':None})
+            readme_rewrites = {}
+            if 'readmeImages' in resources:
+                require(version == 2, 'README images require delivery v2')
+                readme_images = []
+                seen_image_paths = set()
+                for img_pin in resources['readmeImages']:
+                    src_path = img_pin['sourcePath']
+                    require(src_path not in readme_rewrites, 'Duplicate README image source path')
+                    body = fetcher(e['repository'], e['commit'], src_path)
+                    require(0 < len(body) <= MAX_RESOURCE and sha(body) == img_pin['sha256'], 'README image size/hash mismatch')
+                    suffix = pathlib.PurePosixPath(src_path).suffix
+                    require(suffix in ('.png', '.webp'), 'Unsupported README image type')
+                    assert_raster(body, 'png' if suffix == '.png' else 'webp')
+                    ref = asset(body, suffix, MAX_RESOURCE)
+                    require(ref['path'] not in seen_image_paths, 'Duplicate README image asset')
+                    seen_image_paths.add(ref['path'])
+                    readme_rewrites[src_path] = ref['path']
+                    readme_images.append(ref)
+                if readme_images:
+                    item['readmeImages'] = readme_images
             for kind, pin in resources.items():
+                if kind == 'readmeImages':
+                    continue
                 body = fetcher(e['repository'], e['commit'], pin['sourcePath'])
                 require(len(body) <= MAX_RESOURCE and sha(body) == pin['sha256'], 'Resource size/hash mismatch')
                 suffix = pathlib.PurePosixPath(pin['sourcePath']).suffix
                 require(suffix == '.md' if kind == 'readme' else suffix in ('.png','.webp'), 'Unsupported resource type')
                 if kind == 'readme':
-                    body.decode('utf-8')
+                    text = body.decode('utf-8')
+                    if readme_rewrites:
+                        for src_path, asset_path in readme_rewrites.items():
+                            text = text.replace(f']({src_path})', f']({asset_path})')
+                            text = text.replace(f'src="{src_path}"', f'src="{asset_path}"')
+                            text = text.replace(f"src='{src_path}'", f"src='{asset_path}'")
+                            text = text.replace(f'srcset="{src_path}"', f'srcset="{asset_path}"')
+                            text = text.replace(f"srcset='{src_path}'", f"srcset='{asset_path}'")
+                        body = text.encode('utf-8')
+                        require(len(body) <= MAX_RESOURCE, 'Rewritten README exceeds 256 KiB')
                 item[kind] = asset(body, suffix, MAX_RESOURCE)
             subject = pin_map[key].get('authorSubject')
             avatar_pin = authors[subject]['avatar'] if subject else None

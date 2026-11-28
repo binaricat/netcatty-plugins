@@ -18,7 +18,7 @@ class BoundedAdmissionTests(unittest.TestCase):
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory(prefix='netcatty-bounded-admission-')
         self.addCleanup(self.directory.cleanup)
-        self.entry = copy.deepcopy(v.read(v.ROOT / 'catalog.json')[0])
+        self.entry = copy.deepcopy(v.read(v.ROOT / 'tests/fixtures/source-only.json')['plugins'][0]['versions'][0]['entry'])
         self.manifest = (json.dumps(self.entry['manifest']) + '\n').encode()
         self.assertLessEqual(len(self.manifest), 2048)
 
