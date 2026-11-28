@@ -3,13 +3,13 @@
   "plugins": [
     {
       "id": "com.binaricat.netcatty-database",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "repository": "binaricat/netcatty-database-plugin",
-      "commit": "e198669e6a2db84ccdbaa5687464bc77113a08db",
+      "commit": "84928ba5ca9638e509a11b7a578c400c0a320d06",
       "resources": {
         "readme": {
           "sourcePath": "README.md",
-          "sha256": "dd72e2ecea2182d8d7657d64da5dfd1eed80453fd861719218ed93ff50d9198f"
+          "sha256": "814f3a10dee07306d3090e9cd98315a01932e481685efc89d3415bce932e5767"
         },
         "iconLight": {
           "sourcePath": "assets/plugin-icon-light.png",
@@ -18,19 +18,53 @@
         "iconDark": {
           "sourcePath": "assets/plugin-icon-dark.png",
           "sha256": "25db063da92a0e6795b5bb122c81fa64786006661da278316002bc1dca627c20"
-        }
+        },
+        "readmeImages": [
+          {
+            "sourcePath": "docs/screenshots/db-workbench-dark.webp",
+            "sha256": "49284de6081a1563d5e0634d8c2acd6d4597fdefeb9fbc6150fc3f6731e31f13"
+          },
+          {
+            "sourcePath": "docs/screenshots/db-workbench-light.webp",
+            "sha256": "0572ef8d61c978154e1b0f693848fcd46133c9255c4fabe5a94b96e5ad0f2c59"
+          },
+          {
+            "sourcePath": "docs/screenshots/db-bi-studio-dark.webp",
+            "sha256": "b1265b82f52e3c85bf7c37522404f74f5e5159423d0f8aeed0a5b1244be52b32"
+          },
+          {
+            "sourcePath": "docs/screenshots/db-bi-studio-light.webp",
+            "sha256": "52697bd81aed9b3af5c81817ad3521e2a0a1a0b49a95aa5c3d787ad8d0c75f44"
+          },
+          {
+            "sourcePath": "docs/screenshots/db-sql-chart-dark.webp",
+            "sha256": "caa8c10c74a90df38eff6c3f7254e9aa35392ab87a2238ecce143bd3fd795db1"
+          },
+          {
+            "sourcePath": "docs/screenshots/db-er-or-graph-dark.webp",
+            "sha256": "2a09249a54c4ed0e75f18577173d4da12da7e514360bd55ceb8358d6c443b7a0"
+          },
+          {
+            "sourcePath": "docs/screenshots/db-catty-sidebar-dark.webp",
+            "sha256": "fa40f73da56576697812c388231244223d5e5593aac74cc2838b5d8937c2785d"
+          },
+          {
+            "sourcePath": "docs/screenshots/db-engines-dark.webp",
+            "sha256": "6c425f50501d81a389471097af20bcf8f89e57ed661fb01aea80a80426d33aac"
+          }
+        ]
       },
       "authorSubject": "project:netcatty"
     },
     {
       "id": "com.binaricat.netcatty-monitor",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "repository": "binaricat/netcatty-monitor-plugin",
-      "commit": "580f8aeecb47431ba3fd575e6344fca4abc233ae",
+      "commit": "bee26d2092666940c881f93b83d923550571fe63",
       "resources": {
         "readme": {
           "sourcePath": "README.md",
-          "sha256": "927cb1c6e68b2f7467930c86216adef1f4d0c86edcced119ead2204e1bf56e01"
+          "sha256": "fe73ca8f37709a517bf8be7843c531316990cb2aec86003e51e0fd2aa75d605a"
         },
         "iconLight": {
           "sourcePath": "assets/plugin-icon-light.png",
@@ -39,7 +73,25 @@
         "iconDark": {
           "sourcePath": "assets/plugin-icon-dark.png",
           "sha256": "0b0616b653f735898137bd969d9eb5779f7f2432b7209fa9f32c7a052a93fdd6"
-        }
+        },
+        "readmeImages": [
+          {
+            "sourcePath": "docs/screenshots/monitor-fleet-dark.webp",
+            "sha256": "19302437a5d3eaf3317f675ba06ccc16f6671a2e49a99b82616c04dba8a58846"
+          },
+          {
+            "sourcePath": "docs/screenshots/monitor-telemetry-dark.webp",
+            "sha256": "a85357b17c4cb860ec4b15750a976f850e0e28621c0eac11d5e17d74968093bb"
+          },
+          {
+            "sourcePath": "docs/screenshots/monitor-ops-dark.webp",
+            "sha256": "c396992c1da2cebe90348858d6bf603ce7112f2aa4384688ebd6c528e6da6d43"
+          },
+          {
+            "sourcePath": "docs/screenshots/monitor-compare-light.webp",
+            "sha256": "c381745c428453ded2766a7a8e09200bda9e68a14344c1eae8219e458f1e1cb8"
+          }
+        ]
       },
       "authorSubject": "project:netcatty"
     }
