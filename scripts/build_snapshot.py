@@ -166,8 +166,10 @@ def build(registry_ref, output, fetcher=fetch_source, package_fetcher=None, avat
             declared_icon = e['manifest'].get('icon', {})
             for theme, kind in [('light','iconLight'), ('dark','iconDark')]:
                 if kind in resources:
+                    expected_icon = declared_icon.get(theme, '\0')
+                    source_icon = resources[kind]['sourcePath']
                     require(declared_icon.get('kind') == 'package' and
-                            resources[kind]['sourcePath'].endswith('/'+declared_icon.get(theme, '\0')),
+                            (source_icon == expected_icon or source_icon.endswith('/'+expected_icon)),
                             'Icon pin must match declared package icon')
             item = {k:e[k] for k in ('id','version','repository','commit')}
             item.update({'readme':None,'iconLight':None,'iconDark':None,'avatar':None,'artifact':None})
