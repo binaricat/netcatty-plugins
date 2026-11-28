@@ -2,40 +2,6 @@
   "schemaVersion": 1,
   "plugins": [
     {
-      "id": "com.netcatty.starter",
-      "version": "0.1.3",
-      "repository": "binaricat/Netcatty",
-      "commit": "93a3a379874733cd23e0568b7ef1a2ad2bf882e7",
-      "resources": {
-        "readme": {
-          "sourcePath": "examples/plugins/starter-netcatty/README.md",
-          "sha256": "d30d21d0db98d94237f9f40e92e72731950a683bdfce0cab1af6d3aa065feb67"
-        },
-        "iconLight": {
-          "sourcePath": "examples/plugins/starter-netcatty/assets/logo-light.png",
-          "sha256": "ec7bcd5e470ee3d3d9f7f77d120a4de7496a9c0ba984094f84e560d240bea947"
-        },
-        "iconDark": {
-          "sourcePath": "examples/plugins/starter-netcatty/assets/logo-dark.png",
-          "sha256": "7a897a67ae6b652339c77a113d1c759919776fead82d2eefd0238d3c05ba87fe"
-        }
-      },
-      "authorSubject": "project:netcatty"
-    },
-    {
-      "id": "com.netcatty.hello",
-      "version": "0.1.0",
-      "repository": "binaricat/Netcatty",
-      "commit": "4336f8fd53a05a48d6bbc9ad3ce0ca88b121862f",
-      "resources": {
-        "readme": {
-          "sourcePath": "examples/plugins/hello-netcatty/README.md",
-          "sha256": "1692573445e3688b4fe3612282becc086b191a034c0609deeaaebf615627c209"
-        }
-      },
-      "authorSubject": "project:netcatty"
-    },
-    {
       "id": "com.binaricat.netcatty-database",
       "version": "0.3.0",
       "repository": "binaricat/netcatty-database-plugin",
@@ -58,13 +24,13 @@
     },
     {
       "id": "com.binaricat.netcatty-monitor",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "repository": "binaricat/netcatty-monitor-plugin",
-      "commit": "b0d3f32f73084ff5098f00bcb813b8755fdf4b8c",
+      "commit": "580f8aeecb47431ba3fd575e6344fca4abc233ae",
       "resources": {
         "readme": {
           "sourcePath": "README.md",
-          "sha256": "51a2e9f168192e93d75f91d3737542561fc913aeb9748f6849c78d8fc84d7903"
+          "sha256": "927cb1c6e68b2f7467930c86216adef1f4d0c86edcced119ead2204e1bf56e01"
         },
         "iconLight": {
           "sourcePath": "assets/plugin-icon-light.png",
