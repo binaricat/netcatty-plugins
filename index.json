@@ -697,7 +697,7 @@
               "sha256": "931af68a0f0bd474fe1687ebed45ccfdc12d4fc1ab93f943bacac5b72b6b2118"
             }
           },
-          "distribution": "github-release",
+          "distribution": "release",
           "tag": "v0.2.1",
           "withdrawal": null
         }
