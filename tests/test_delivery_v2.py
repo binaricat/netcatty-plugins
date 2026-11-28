@@ -184,6 +184,18 @@ class DeliveryV2Tests(unittest.TestCase):
         self.assertTrue(history['entry']['artifact']['url'].startswith(build.ORIGIN+'/assets/'))
         self.assertEqual(list((out/'assets').glob('*.ncpkg')), [])
 
+    def test_root_level_standalone_icon_pins_are_accepted_and_partial_prefix_rejected(self):
+        plugin = self.pins['plugins'][0]
+        plugin['resources']['iconLight']['sourcePath'] = 'assets/logo-light.png'
+        plugin['resources']['iconDark']['sourcePath'] = 'assets/logo-dark.png'
+        out, _ = self.run_build('root-icons')
+        delivery = json.loads((out/'delivery.json').read_bytes())
+        self.assertIsNotNone(delivery['plugins'][0]['iconLight'])
+        self.assertIsNotNone(delivery['plugins'][0]['iconDark'])
+        plugin['resources']['iconLight']['sourcePath'] = 'other-assets/logo-light.png'
+        with self.assertRaisesRegex(ValueError, 'Icon pin must match declared package icon'):
+            self.run_build('bad-prefix-icon')
+
 
 if __name__ == '__main__':
     unittest.main()
