@@ -100,6 +100,29 @@
                     "pattern": "^[a-f0-9]{64}$"
                   }
                 }
+              },
+              "readmeImages": {
+                "type": "array",
+                "maxItems": 8,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "sourcePath",
+                    "sha256"
+                  ],
+                  "properties": {
+                    "sourcePath": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    }
+                  }
+                }
               }
             }
           },

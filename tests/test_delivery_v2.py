@@ -50,9 +50,11 @@ class DeliveryV2Tests(unittest.TestCase):
 
     def source(self, repository, commit, path):
         for p in self.pins['plugins']:
-            for pin in p['resources'].values():
-                if (repository,commit,path) == (p['repository'],p['commit'],pin['sourcePath']):
-                    return (BOOT/'assets'/f"{pin['sha256']}{pathlib.PurePosixPath(path).suffix}").read_bytes()
+            for value in p['resources'].values():
+                pins = value if isinstance(value, list) else [value]
+                for pin in pins:
+                    if (repository,commit,path) == (p['repository'],p['commit'],pin['sourcePath']):
+                        return (BOOT/'assets'/f"{pin['sha256']}{pathlib.PurePosixPath(path).suffix}").read_bytes()
         self.fail('Unexpected source request')
 
     def avatar_source(self, source):
@@ -195,6 +197,43 @@ class DeliveryV2Tests(unittest.TestCase):
         plugin['resources']['iconLight']['sourcePath'] = 'other-assets/logo-light.png'
         with self.assertRaisesRegex(ValueError, 'Icon pin must match declared package icon'):
             self.run_build('bad-prefix-icon')
+
+    def test_readme_images_are_bundled_verified_and_rewritten_in_snapshot_readme(self):
+        plugin = self.pins['plugins'][0]
+        img_bytes = self.source(plugin['repository'], plugin['commit'], plugin['resources']['iconLight']['sourcePath'])
+        img_sha = build.sha(img_bytes)
+        # README lives in examples/plugins/starter-netcatty/README.md; pin is repo-relative.
+        pinned_img_path = 'examples/plugins/starter-netcatty/docs/shot.png'
+        readme_bytes = (
+            b'# Starter\n\n'
+            b'<picture><source media="(prefers-color-scheme: dark)" srcset="docs/shot.png">'
+            b'<img src="./docs/shot.png" alt="Hero"></picture>\n\n'
+            b'![Shot](docs/shot.png "Screenshot")\n'
+            b'![RefShot][s1]\n\n'
+            b'[s1]: docs/shot.png "Ref Title"\n'
+        )
+        plugin['resources']['readme']['sha256'] = build.sha(readme_bytes)
+        plugin['resources']['readmeImages'] = [{'sourcePath': pinned_img_path, 'sha256': img_sha}]
+        orig_source = self.source
+        def custom_source(repo, commit, path):
+            if path == plugin['resources']['readme']['sourcePath']:
+                return readme_bytes
+            if path == pinned_img_path:
+                return img_bytes
+            return orig_source(repo, commit, path)
+        self.source = custom_source
+        out, _ = self.run_build('readme-images')
+        delivery = json.loads((out/'delivery.json').read_bytes())
+        entry = delivery['plugins'][0]
+        self.assertEqual(len(entry['readmeImages']), 1)
+        asset_path = f'/assets/{img_sha}.png'
+        self.assertEqual(entry['readmeImages'][0]['path'], asset_path)
+        published_readme = (out / entry['readme']['path'].lstrip('/')).read_text('utf-8')
+        self.assertIn(f'srcset="{asset_path}"', published_readme)
+        self.assertIn(f'src="{asset_path}"', published_readme)
+        self.assertIn(f'![Shot]({asset_path} "Screenshot")', published_readme)
+        self.assertIn(f'[s1]: {asset_path} "Ref Title"', published_readme)
+        self.assertNotIn('docs/shot.png', published_readme)
 
 
 if __name__ == '__main__':

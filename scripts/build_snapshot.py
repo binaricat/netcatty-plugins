@@ -4,6 +4,7 @@ import copy
 import hashlib
 import json
 import pathlib
+import posixpath
 import re
 import shutil
 import subprocess
@@ -98,6 +99,40 @@ def assert_raster(body, format):
                 and int.from_bytes(body[4:8], 'little') + 8 == len(body), 'Avatar is not WebP')
 
 
+def rewrite_readme_images(text, readme_source_path, rewrites):
+    readme_dir = posixpath.dirname(readme_source_path) or '.'
+    candidates = []
+    for src_path, asset_path in rewrites.items():
+        rel_path = posixpath.relpath(src_path, readme_dir)
+        variants = []
+        for variant in (rel_path, f'./{rel_path}' if not rel_path.startswith(('./', '../')) else None, src_path):
+            if variant and variant not in variants:
+                variants.append(variant)
+        for variant in variants:
+            candidates.append((variant, asset_path))
+    # Replace longest references first to avoid partial prefix overlap.
+    candidates.sort(key=lambda pair: len(pair[0]), reverse=True)
+    for ref, asset_path in candidates:
+        esc = re.escape(ref)
+        # Markdown inline image: ![alt](path) or ![alt](path "title") or ![alt](<path>)
+        text = re.sub(
+            rf'(!\[[^\]]*\]\(\s*<?){esc}(>?(?:\s+(?:"[^"]*"|\'[^\']*\'|\([^)]*\)))?\s*\))',
+            lambda m, dst=asset_path: m.group(1) + dst + m.group(2),
+            text,
+        )
+        # Markdown reference definition: [id]: path or [id]: <path> "title"
+        text = re.sub(
+            rf'(?m)^(\s*\[[^\]]+\]:\s*<?){esc}(>?(?:\s+(?:"[^"]*"|\'[^\']*\'|\([^)]*\)))?\s*)$',
+            lambda m, dst=asset_path: m.group(1) + dst + m.group(2),
+            text,
+        )
+        # HTML src/srcset attributes
+        for attr in ('src', 'srcset'):
+            for quote in ('"', "'"):
+                text = text.replace(f'{attr}={quote}{ref}{quote}', f'{attr}={quote}{asset_path}{quote}')
+    return text
+
+
 def build(registry_ref, output, fetcher=fetch_source, package_fetcher=None, avatar_fetcher=fetch_avatar):
     output = pathlib.Path(output)
     require(not output.exists(), 'Output already exists; use a new destination')
@@ -173,13 +208,39 @@ def build(registry_ref, output, fetcher=fetch_source, package_fetcher=None, avat
                             'Icon pin must match declared package icon')
             item = {k:e[k] for k in ('id','version','repository','commit')}
             item.update({'readme':None,'iconLight':None,'iconDark':None,'avatar':None,'artifact':None})
+            readme_rewrites = {}
+            if 'readmeImages' in resources:
+                require(version == 2, 'README images require delivery v2')
+                readme_images = []
+                seen_image_paths = set()
+                for img_pin in resources['readmeImages']:
+                    src_path = img_pin['sourcePath']
+                    require(src_path not in readme_rewrites, 'Duplicate README image source path')
+                    body = fetcher(e['repository'], e['commit'], src_path)
+                    require(0 < len(body) <= MAX_RESOURCE and sha(body) == img_pin['sha256'], 'README image size/hash mismatch')
+                    suffix = pathlib.PurePosixPath(src_path).suffix
+                    require(suffix in ('.png', '.webp'), 'Unsupported README image type')
+                    assert_raster(body, 'png' if suffix == '.png' else 'webp')
+                    ref = asset(body, suffix, MAX_RESOURCE)
+                    require(ref['path'] not in seen_image_paths, 'Duplicate README image asset')
+                    seen_image_paths.add(ref['path'])
+                    readme_rewrites[src_path] = ref['path']
+                    readme_images.append(ref)
+                if readme_images:
+                    item['readmeImages'] = readme_images
             for kind, pin in resources.items():
+                if kind == 'readmeImages':
+                    continue
                 body = fetcher(e['repository'], e['commit'], pin['sourcePath'])
                 require(len(body) <= MAX_RESOURCE and sha(body) == pin['sha256'], 'Resource size/hash mismatch')
                 suffix = pathlib.PurePosixPath(pin['sourcePath']).suffix
                 require(suffix == '.md' if kind == 'readme' else suffix in ('.png','.webp'), 'Unsupported resource type')
                 if kind == 'readme':
-                    body.decode('utf-8')
+                    text = body.decode('utf-8')
+                    if readme_rewrites:
+                        text = rewrite_readme_images(text, pin['sourcePath'], readme_rewrites)
+                        body = text.encode('utf-8')
+                        require(len(body) <= MAX_RESOURCE, 'Rewritten README exceeds 256 KiB')
                 item[kind] = asset(body, suffix, MAX_RESOURCE)
             subject = pin_map[key].get('authorSubject')
             avatar_pin = authors[subject]['avatar'] if subject else None

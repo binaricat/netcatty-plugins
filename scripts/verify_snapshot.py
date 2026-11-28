@@ -60,6 +60,20 @@ def verify(root, expected_manifest_sha, registry_commit):
             content = (root/ref['path'].lstrip('/')).read_bytes()
             if len(content) != ref['size'] or digest(content) != ref['sha256']:
                 raise ValueError('Delivery resource size/hash mismatch')
+        readme_images = plugin.get('readmeImages', [])
+        if type(readme_images) is not list or len(readme_images) > 8:
+            raise ValueError('Invalid delivery readmeImages list')
+        seen_images = set()
+        for ref in readme_images:
+            if (set(ref) != {'path','sha256','size'} or type(ref['size']) is not int or
+                    not 0 < ref['size'] <= 256 * 1024 or not re.fullmatch('[a-f0-9]{64}', ref['sha256']) or
+                    ref['path'] not in [f"/assets/{ref['sha256']}.{suffix}" for suffix in ('png', 'webp')] or
+                    ref['path'] in seen_images or ref['path'].lstrip('/') not in listed):
+                raise ValueError('Invalid or missing delivery readme image')
+            seen_images.add(ref['path'])
+            content = (root/ref['path'].lstrip('/')).read_bytes()
+            if len(content) != ref['size'] or digest(content) != ref['sha256']:
+                raise ValueError('Delivery readme image size/hash mismatch')
     print('Verified complete static snapshot for', registry_commit)
 
 
