@@ -202,19 +202,23 @@ class DeliveryV2Tests(unittest.TestCase):
         plugin = self.pins['plugins'][0]
         img_bytes = self.source(plugin['repository'], plugin['commit'], plugin['resources']['iconLight']['sourcePath'])
         img_sha = build.sha(img_bytes)
+        # README lives in examples/plugins/starter-netcatty/README.md; pin is repo-relative.
+        pinned_img_path = 'examples/plugins/starter-netcatty/docs/shot.png'
         readme_bytes = (
             b'# Starter\n\n'
             b'<picture><source media="(prefers-color-scheme: dark)" srcset="docs/shot.png">'
-            b'<img src="docs/shot.png" alt="Hero"></picture>\n\n'
-            b'![Shot](docs/shot.png)\n'
+            b'<img src="./docs/shot.png" alt="Hero"></picture>\n\n'
+            b'![Shot](docs/shot.png "Screenshot")\n'
+            b'![RefShot][s1]\n\n'
+            b'[s1]: docs/shot.png "Ref Title"\n'
         )
         plugin['resources']['readme']['sha256'] = build.sha(readme_bytes)
-        plugin['resources']['readmeImages'] = [{'sourcePath': 'docs/shot.png', 'sha256': img_sha}]
+        plugin['resources']['readmeImages'] = [{'sourcePath': pinned_img_path, 'sha256': img_sha}]
         orig_source = self.source
         def custom_source(repo, commit, path):
             if path == plugin['resources']['readme']['sourcePath']:
                 return readme_bytes
-            if path == 'docs/shot.png':
+            if path == pinned_img_path:
                 return img_bytes
             return orig_source(repo, commit, path)
         self.source = custom_source
@@ -227,7 +231,8 @@ class DeliveryV2Tests(unittest.TestCase):
         published_readme = (out / entry['readme']['path'].lstrip('/')).read_text('utf-8')
         self.assertIn(f'srcset="{asset_path}"', published_readme)
         self.assertIn(f'src="{asset_path}"', published_readme)
-        self.assertIn(f'![Shot]({asset_path})', published_readme)
+        self.assertIn(f'![Shot]({asset_path} "Screenshot")', published_readme)
+        self.assertIn(f'[s1]: {asset_path} "Ref Title"', published_readme)
         self.assertNotIn('docs/shot.png', published_readme)
 
 

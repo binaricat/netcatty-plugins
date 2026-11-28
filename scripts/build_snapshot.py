@@ -4,6 +4,7 @@ import copy
 import hashlib
 import json
 import pathlib
+import posixpath
 import re
 import shutil
 import subprocess
@@ -96,6 +97,40 @@ def assert_raster(body, format):
     else:
         require(len(body) >= 20 and body[:4] == b'RIFF' and body[8:12] == b'WEBP'
                 and int.from_bytes(body[4:8], 'little') + 8 == len(body), 'Avatar is not WebP')
+
+
+def rewrite_readme_images(text, readme_source_path, rewrites):
+    readme_dir = posixpath.dirname(readme_source_path) or '.'
+    candidates = []
+    for src_path, asset_path in rewrites.items():
+        rel_path = posixpath.relpath(src_path, readme_dir)
+        variants = []
+        for variant in (rel_path, f'./{rel_path}' if not rel_path.startswith(('./', '../')) else None, src_path):
+            if variant and variant not in variants:
+                variants.append(variant)
+        for variant in variants:
+            candidates.append((variant, asset_path))
+    # Replace longest references first to avoid partial prefix overlap.
+    candidates.sort(key=lambda pair: len(pair[0]), reverse=True)
+    for ref, asset_path in candidates:
+        esc = re.escape(ref)
+        # Markdown inline image: ![alt](path) or ![alt](path "title") or ![alt](<path>)
+        text = re.sub(
+            rf'(!\[[^\]]*\]\(\s*<?){esc}(>?(?:\s+(?:"[^"]*"|\'[^\']*\'|\([^)]*\)))?\s*\))',
+            lambda m, dst=asset_path: m.group(1) + dst + m.group(2),
+            text,
+        )
+        # Markdown reference definition: [id]: path or [id]: <path> "title"
+        text = re.sub(
+            rf'(?m)^(\s*\[[^\]]+\]:\s*<?){esc}(>?(?:\s+(?:"[^"]*"|\'[^\']*\'|\([^)]*\)))?\s*)$',
+            lambda m, dst=asset_path: m.group(1) + dst + m.group(2),
+            text,
+        )
+        # HTML src/srcset attributes
+        for attr in ('src', 'srcset'):
+            for quote in ('"', "'"):
+                text = text.replace(f'{attr}={quote}{ref}{quote}', f'{attr}={quote}{asset_path}{quote}')
+    return text
 
 
 def build(registry_ref, output, fetcher=fetch_source, package_fetcher=None, avatar_fetcher=fetch_avatar):
@@ -203,12 +238,7 @@ def build(registry_ref, output, fetcher=fetch_source, package_fetcher=None, avat
                 if kind == 'readme':
                     text = body.decode('utf-8')
                     if readme_rewrites:
-                        for src_path, asset_path in readme_rewrites.items():
-                            text = text.replace(f']({src_path})', f']({asset_path})')
-                            text = text.replace(f'src="{src_path}"', f'src="{asset_path}"')
-                            text = text.replace(f"src='{src_path}'", f"src='{asset_path}'")
-                            text = text.replace(f'srcset="{src_path}"', f'srcset="{asset_path}"')
-                            text = text.replace(f"srcset='{src_path}'", f"srcset='{asset_path}'")
+                        text = rewrite_readme_images(text, pin['sourcePath'], readme_rewrites)
                         body = text.encode('utf-8')
                         require(len(body) <= MAX_RESOURCE, 'Rewritten README exceeds 256 KiB')
                 item[kind] = asset(body, suffix, MAX_RESOURCE)
