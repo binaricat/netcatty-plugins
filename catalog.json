@@ -142,12 +142,12 @@
   },
   {
     "id": "com.binaricat.netcatty-monitor",
-    "version": "0.2.2",
+    "version": "0.2.3",
     "name": "Netcatty Monitor",
     "description": "Agentless SSH fleet monitoring and server operations workbench inside Netcatty with real-time CPU, memory, disk I/O, network, GPU & thermal charts, live process explorer, systemd/Docker/Podman services & log tails, listening ports, and configurable threshold alerts.",
     "author": "Netcatty",
     "repository": "binaricat/netcatty-monitor-plugin",
-    "commit": "bee26d2092666940c881f93b83d923550571fe63",
+    "commit": "a223ba14cfeee293487a5d3ee6279d4923d69890",
     "license": "GPL-3.0-or-later",
     "readme": "README.md",
     "manifest": {
@@ -162,7 +162,7 @@
         "en": "Agentless SSH fleet monitoring and server operations workbench inside Netcatty with real-time CPU, memory, disk I/O, network, GPU & thermal charts, live process explorer, systemd/Docker/Podman services & log tails, listening ports, and configurable threshold alerts.",
         "zh-CN": "内置于 Netcatty 的无 Agent SSH 服务器集群监控与运维工作台，提供实时 CPU、内存、磁盘 I/O、网络、GPU 与温度曲线，以及实时进程管理、systemd/Docker/Podman 服务与日志查看、监听端口分析与可配置阈值告警。"
       },
-      "version": "0.2.2",
+      "version": "0.2.3",
       "publisher": "binaricat",
       "license": "GPL-3.0-or-later",
       "homepage": "https://github.com/binaricat/netcatty-monitor-plugin",
@@ -247,8 +247,8 @@
       }
     },
     "artifact": {
-      "url": "https://github.com/binaricat/netcatty-monitor-plugin/releases/download/v0.2.2/netcatty-monitor-0.2.2.ncpkg",
-      "sha256": "4d00a1bcc5aedc64858695e428e92b60a50e85d8397e580df9fa83a357ea70fd"
+      "url": "https://github.com/binaricat/netcatty-monitor-plugin/releases/download/v0.2.3/netcatty-monitor-0.2.3.ncpkg",
+      "sha256": "6b2dcda67be0cc0dd56ab7a3976f6c13e3c57165573252a2e6473ef5f8eabeae"
     }
   }
 ]
