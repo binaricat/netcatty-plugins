@@ -58,13 +58,13 @@
     },
     {
       "id": "com.binaricat.netcatty-monitor",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "repository": "binaricat/netcatty-monitor-plugin",
-      "commit": "bee26d2092666940c881f93b83d923550571fe63",
+      "commit": "a223ba14cfeee293487a5d3ee6279d4923d69890",
       "resources": {
         "readme": {
           "sourcePath": "README.md",
-          "sha256": "fe73ca8f37709a517bf8be7843c531316990cb2aec86003e51e0fd2aa75d605a"
+          "sha256": "ae98b8bd56ae7087ae80206da0bbe24b45f78728d54293de227f9c67c30306b6"
         },
         "iconLight": {
           "sourcePath": "assets/plugin-icon-light.png",
