@@ -3,9 +3,9 @@
   "plugins": [
     {
       "id": "com.binaricat.netcatty-database",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "repository": "binaricat/netcatty-database-plugin",
-      "commit": "81c3dd7ad9193b0d3a44df1531daeb6c758b4ee8",
+      "commit": "b9ec56d95c84251ae258f2b7084adf27350aac64",
       "resources": {
         "readme": {
           "sourcePath": "README.md",
