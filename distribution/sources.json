@@ -9,7 +9,7 @@
       "resources": {
         "readme": {
           "sourcePath": "README.md",
-          "sha256": "814f3a10dee07306d3090e9cd98315a01932e481685efc89d3415bce932e5767"
+          "sha256": "18a270bb243673a07902432e6cbcb1ac8474f68960b1f11c54578da4113c572d"
         },
         "iconLight": {
           "sourcePath": "assets/plugin-icon-light.png",
