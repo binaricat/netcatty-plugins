@@ -3,13 +3,13 @@
   "plugins": [
     {
       "id": "com.binaricat.netcatty-database",
-      "version": "0.3.5",
+      "version": "0.3.6",
       "repository": "binaricat/netcatty-database-plugin",
-      "commit": "dd2f7680d340365898aa2344bb226ffffd09891c",
+      "commit": "cfa6dcf0997df30c1bb7a0abf1e1d49992e73cad",
       "resources": {
         "readme": {
           "sourcePath": "README.md",
-          "sha256": "f83e4edaea16d6730693c18a6a4e57f067e17f861a297e1eb35b95f1c9072041"
+          "sha256": "135eda800f5618f207937c01c50455df492a14a63a9433f902fff27d351ab663"
         },
         "iconLight": {
           "sourcePath": "assets/plugin-icon-light.png",
