@@ -4,6 +4,16 @@ A public, reviewable directory of Netcatty plugins. This repository stores metad
 version history and submission rules. Plugin source and `.ncpkg` packages stay in
 the publisher's repository; they are not merged into Netcatty.
 
+## Marketplace channels
+
+Electron reads `/v1/snapshot.json` and the root catalog (API 0.1).
+GPUI reads `/v2/snapshot.json` and `/v2/catalog.json` (API 0.2).
+Keep GPUI history and pins under `v2/`. The channel is independent
+of the delivery schema version. Both channels use the same content-addressed
+assets and immutable snapshot paths. The builder reproduces all resource
+digests before reusing the published v1 metadata from `distribution/retained-v1.json`.
+The site deploys as one verified artifact.
+
 ## Consumer contract
 
 Canonical endpoint:
