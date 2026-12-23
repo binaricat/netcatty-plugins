@@ -23,6 +23,8 @@ HEADERS = """/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+/v2/*
+  Cache-Control: public, max-age=60, must-revalidate
 /v1/snapshot.json
   Cache-Control: public, max-age=60, must-revalidate
 /catalog.json
@@ -133,15 +135,21 @@ def rewrite_readme_images(text, readme_source_path, rewrites):
     return text
 
 
-def build(registry_ref, output, fetcher=fetch_source, package_fetcher=None, avatar_fetcher=fetch_avatar):
+def build(registry_ref, output, fetcher=fetch_source, package_fetcher=None, avatar_fetcher=fetch_avatar, *, channel='v1', retain=False):
     output = pathlib.Path(output)
     require(not output.exists(), 'Output already exists; use a new destination')
-    index_bytes = git_file(registry_ref, 'index.json')
-    catalog_bytes = git_file(registry_ref, 'catalog.json')
+    require(channel in ('v1', 'v2'), 'Unknown channel')
+    prefix = 'v2/' if channel == 'v2' else ''
+    index_bytes = git_file(registry_ref, prefix + 'index.json')
+    catalog_bytes = git_file(registry_ref, prefix + 'catalog.json')
     ledger, catalog = parse(index_bytes), parse(catalog_bytes)
     projected = validate.validate(ledger)
     require(canonical(catalog) == canonical(projected), 'Catalog differs from active ledger projection')
-    pins_bytes = (ROOT / 'distribution/sources.json').read_bytes()
+    if channel == 'v2':
+        require(all(e['manifest']['engines']['api'] == '>=0.2.0 <0.3.0' and
+                    'views.host-drawn' in e['manifest']['features']['required'] and e.get('artifact')
+                    for e in catalog), 'GPUI requires API 0.2 host-drawn packages')
+    pins_bytes = (ROOT / ('v2/sources.json' if prefix else 'distribution/sources.json')).read_bytes()
     pins = parse(pins_bytes)
     Draft202012Validator(parse((ROOT / 'schema/distribution-sources.schema.json').read_bytes())).validate(pins)
     version = pins.get('deliveryVersion', 1)
@@ -260,6 +268,13 @@ def build(registry_ref, output, fetcher=fetch_source, package_fetcher=None, avat
             delivery['plugins'].append(item)
         schema = 'delivery-v2.schema.json' if version == 2 else 'delivery.schema.json'
         Draft202012Validator(parse((ROOT / 'schema' / schema).read_bytes())).validate(delivery)
+        # Reuse the published Electron snapshot only after reproducing every
+        # catalog, index, package and resource digest with the current builder.
+        if retain and channel == 'v1':
+            previous = parse((ROOT / 'distribution/retained-v1.json').read_bytes())
+            if {**previous, 'registryCommit': registry_ref, 'builderSha256': delivery['builderSha256']} == delivery:
+                delivery = previous
+                registry_ref = previous['registryCommit']
         delivery_bytes = canonical(delivery)
         snapshot_id = sha(delivery_bytes)
         snapshot_dir = stage / 'snapshots' / snapshot_id
@@ -284,12 +299,39 @@ def build(registry_ref, output, fetcher=fetch_source, package_fetcher=None, avat
             shutil.rmtree(stage)
 
 
+def build_channels(registry_ref, output):
+    output = pathlib.Path(output)
+    require(not output.exists(), 'Output already exists')
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
+        stage, gpui = pathlib.Path(tmp)/'site', pathlib.Path(tmp)/'gpui'
+        v1 = build(registry_ref, stage, retain=True)
+        v2 = build(registry_ref, gpui, channel='v2')
+        (gpui/'v1').rename(stage/'v2')
+        for name in ('index.json', 'catalog.json', 'delivery.json'):
+            (gpui/name).rename(stage/'v2'/name)
+        for folder in ('assets', 'snapshots'):
+            for src in (gpui/folder).rglob('*'):
+                if src.is_file():
+                    dest = stage/src.relative_to(gpui)
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    if dest.exists():
+                        require(dest.read_bytes() == src.read_bytes(), 'Conflicting shared asset')
+                    else:
+                        src.rename(dest)
+        files = sorted(f for f in stage.rglob('*') if f.is_file() and f.name != 'SHA256SUMS')
+        (stage/'SHA256SUMS').write_text(''.join(
+            f'{sha(f.read_bytes())}  {f.relative_to(stage).as_posix()}\n' for f in files))
+        stage.rename(output)
+        return {'v1': v1, 'v2': v2}
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--registry-ref', required=True)
     parser.add_argument('--out', type=pathlib.Path, required=True)
     args = parser.parse_args()
-    pointer = build(args.registry_ref, args.out)
+    pointer = build_channels(args.registry_ref, args.out)
     print(json.dumps(pointer, indent=2))
 
 

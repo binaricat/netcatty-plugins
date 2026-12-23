@@ -1,0 +1,136 @@
+{
+  "builderSha256": "ad2adb1b0516700348b9e2fc22845d9e521f6d6d635294dec93357049c847794",
+  "catalogSha256": "ffa73cdd353ca788ad8636c2b8d28d75c15e944899fc235ffa368d3eb8ebc5d7",
+  "indexSha256": "6c21f233ada406ed508c6eea41a8c59bc1330628e0f17a4fd4628de4520cfc3b",
+  "plugins": [
+    {
+      "artifact": {
+        "path": "/assets/01999d47d7e451d18031575b439adb42f6522c0df4941d7266ce93ba3e1926d4.ncpkg",
+        "sha256": "01999d47d7e451d18031575b439adb42f6522c0df4941d7266ce93ba3e1926d4",
+        "size": 4875143
+      },
+      "avatar": {
+        "path": "/assets/cc680bf53f845ef999a78f26f874b984fe4f66a8a97a73d9640f57365b3af7d2.png",
+        "sha256": "cc680bf53f845ef999a78f26f874b984fe4f66a8a97a73d9640f57365b3af7d2",
+        "size": 7843
+      },
+      "commit": "cfa6dcf0997df30c1bb7a0abf1e1d49992e73cad",
+      "iconDark": {
+        "path": "/assets/25db063da92a0e6795b5bb122c81fa64786006661da278316002bc1dca627c20.png",
+        "sha256": "25db063da92a0e6795b5bb122c81fa64786006661da278316002bc1dca627c20",
+        "size": 16099
+      },
+      "iconLight": {
+        "path": "/assets/0ca2e946c2462d340818d467a64da392164787466cf417d4d52e9bb3f973f0e2.png",
+        "sha256": "0ca2e946c2462d340818d467a64da392164787466cf417d4d52e9bb3f973f0e2",
+        "size": 15996
+      },
+      "id": "com.binaricat.netcatty-database",
+      "readme": {
+        "path": "/assets/acf320032ed7ef4cd52eab3b32a51e1237aef2e7eb24895a6aa8ca3bdda79636.md",
+        "sha256": "acf320032ed7ef4cd52eab3b32a51e1237aef2e7eb24895a6aa8ca3bdda79636",
+        "size": 23501
+      },
+      "readmeImages": [
+        {
+          "path": "/assets/49284de6081a1563d5e0634d8c2acd6d4597fdefeb9fbc6150fc3f6731e31f13.webp",
+          "sha256": "49284de6081a1563d5e0634d8c2acd6d4597fdefeb9fbc6150fc3f6731e31f13",
+          "size": 81742
+        },
+        {
+          "path": "/assets/0572ef8d61c978154e1b0f693848fcd46133c9255c4fabe5a94b96e5ad0f2c59.webp",
+          "sha256": "0572ef8d61c978154e1b0f693848fcd46133c9255c4fabe5a94b96e5ad0f2c59",
+          "size": 92122
+        },
+        {
+          "path": "/assets/b1265b82f52e3c85bf7c37522404f74f5e5159423d0f8aeed0a5b1244be52b32.webp",
+          "sha256": "b1265b82f52e3c85bf7c37522404f74f5e5159423d0f8aeed0a5b1244be52b32",
+          "size": 52590
+        },
+        {
+          "path": "/assets/52697bd81aed9b3af5c81817ad3521e2a0a1a0b49a95aa5c3d787ad8d0c75f44.webp",
+          "sha256": "52697bd81aed9b3af5c81817ad3521e2a0a1a0b49a95aa5c3d787ad8d0c75f44",
+          "size": 58278
+        },
+        {
+          "path": "/assets/caa8c10c74a90df38eff6c3f7254e9aa35392ab87a2238ecce143bd3fd795db1.webp",
+          "sha256": "caa8c10c74a90df38eff6c3f7254e9aa35392ab87a2238ecce143bd3fd795db1",
+          "size": 42766
+        },
+        {
+          "path": "/assets/2a09249a54c4ed0e75f18577173d4da12da7e514360bd55ceb8358d6c443b7a0.webp",
+          "sha256": "2a09249a54c4ed0e75f18577173d4da12da7e514360bd55ceb8358d6c443b7a0",
+          "size": 77066
+        },
+        {
+          "path": "/assets/fa40f73da56576697812c388231244223d5e5593aac74cc2838b5d8937c2785d.webp",
+          "sha256": "fa40f73da56576697812c388231244223d5e5593aac74cc2838b5d8937c2785d",
+          "size": 66508
+        },
+        {
+          "path": "/assets/6c425f50501d81a389471097af20bcf8f89e57ed661fb01aea80a80426d33aac.webp",
+          "sha256": "6c425f50501d81a389471097af20bcf8f89e57ed661fb01aea80a80426d33aac",
+          "size": 56516
+        }
+      ],
+      "repository": "binaricat/netcatty-database-plugin",
+      "version": "0.3.6"
+    },
+    {
+      "artifact": {
+        "path": "/assets/1d5dd71313282f9f589a895da45aa83490650edee0fa1c6f5c1444e455f47583.ncpkg",
+        "sha256": "1d5dd71313282f9f589a895da45aa83490650edee0fa1c6f5c1444e455f47583",
+        "size": 579170
+      },
+      "avatar": {
+        "path": "/assets/cc680bf53f845ef999a78f26f874b984fe4f66a8a97a73d9640f57365b3af7d2.png",
+        "sha256": "cc680bf53f845ef999a78f26f874b984fe4f66a8a97a73d9640f57365b3af7d2",
+        "size": 7843
+      },
+      "commit": "d2fa46fc8c50318e1898b60d85cb168e7276d01b",
+      "iconDark": {
+        "path": "/assets/0b0616b653f735898137bd969d9eb5779f7f2432b7209fa9f32c7a052a93fdd6.png",
+        "sha256": "0b0616b653f735898137bd969d9eb5779f7f2432b7209fa9f32c7a052a93fdd6",
+        "size": 15342
+      },
+      "iconLight": {
+        "path": "/assets/e6e9dcdc2de2fe068b38f4fc1963e48b67c6a8e3b8a34735065f8debf7a36387.png",
+        "sha256": "e6e9dcdc2de2fe068b38f4fc1963e48b67c6a8e3b8a34735065f8debf7a36387",
+        "size": 15670
+      },
+      "id": "com.binaricat.netcatty-monitor",
+      "readme": {
+        "path": "/assets/ace622883e6c00b3d967204cd772c42ad8df03a912f7850c652b8132327b91d6.md",
+        "sha256": "ace622883e6c00b3d967204cd772c42ad8df03a912f7850c652b8132327b91d6",
+        "size": 8444
+      },
+      "readmeImages": [
+        {
+          "path": "/assets/19302437a5d3eaf3317f675ba06ccc16f6671a2e49a99b82616c04dba8a58846.webp",
+          "sha256": "19302437a5d3eaf3317f675ba06ccc16f6671a2e49a99b82616c04dba8a58846",
+          "size": 63594
+        },
+        {
+          "path": "/assets/a85357b17c4cb860ec4b15750a976f850e0e28621c0eac11d5e17d74968093bb.webp",
+          "sha256": "a85357b17c4cb860ec4b15750a976f850e0e28621c0eac11d5e17d74968093bb",
+          "size": 69818
+        },
+        {
+          "path": "/assets/c396992c1da2cebe90348858d6bf603ce7112f2aa4384688ebd6c528e6da6d43.webp",
+          "sha256": "c396992c1da2cebe90348858d6bf603ce7112f2aa4384688ebd6c528e6da6d43",
+          "size": 121576
+        },
+        {
+          "path": "/assets/c381745c428453ded2766a7a8e09200bda9e68a14344c1eae8219e458f1e1cb8.webp",
+          "sha256": "c381745c428453ded2766a7a8e09200bda9e68a14344c1eae8219e458f1e1cb8",
+          "size": 81400
+        }
+      ],
+      "repository": "binaricat/netcatty-monitor-plugin",
+      "version": "0.2.6"
+    }
+  ],
+  "registryCommit": "34edfe4916e08d2d82f415670f68e87c1d3924e2",
+  "schemaVersion": 2,
+  "sourceLockSha256": "4b50b1b1cb4210f543a87df55ae918915b88ef56578821c3b5518fea75bd76bd"
+}

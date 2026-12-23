@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "plugins": [
+    {
+      "id": "com.binaricat.netcatty-database",
+      "version": "0.4.0",
+      "repository": "binaricat/netcatty-database-plugin",
+      "commit": "a015df25f1efef3e4640a18693e46831dce347b8",
+      "resources": {
+        "readme": {
+          "sourcePath": "README.md",
+          "sha256": "135eda800f5618f207937c01c50455df492a14a63a9433f902fff27d351ab663"
+        },
+        "iconLight": {
+          "sourcePath": "assets/plugin-icon-light.png",
+          "sha256": "0ca2e946c2462d340818d467a64da392164787466cf417d4d52e9bb3f973f0e2"
+        },
+        "iconDark": {
+          "sourcePath": "assets/plugin-icon-dark.png",
+          "sha256": "25db063da92a0e6795b5bb122c81fa64786006661da278316002bc1dca627c20"
+        },
+        "readmeImages": [
+          {
+            "sourcePath": "docs/screenshots/db-workbench-dark.webp",
+            "sha256": "49284de6081a1563d5e0634d8c2acd6d4597fdefeb9fbc6150fc3f6731e31f13"
+          },
+          {
+            "sourcePath": "docs/screenshots/db-workbench-light.webp",
+            "sha256": "0572ef8d61c978154e1b0f693848fcd46133c9255c4fabe5a94b96e5ad0f2c59"
+          },
+          {
+            "sourcePath": "docs/screenshots/db-bi-studio-dark.webp",
+            "sha256": "b1265b82f52e3c85bf7c37522404f74f5e5159423d0f8aeed0a5b1244be52b32"
+          },
+          {
+            "sourcePath": "docs/screenshots/db-bi-studio-light.webp",
+            "sha256": "52697bd81aed9b3af5c81817ad3521e2a0a1a0b49a95aa5c3d787ad8d0c75f44"
+          },
+          {
+            "sourcePath": "docs/screenshots/db-sql-chart-dark.webp",
+            "sha256": "caa8c10c74a90df38eff6c3f7254e9aa35392ab87a2238ecce143bd3fd795db1"
+          },
+          {
+            "sourcePath": "docs/screenshots/db-er-or-graph-dark.webp",
+            "sha256": "2a09249a54c4ed0e75f18577173d4da12da7e514360bd55ceb8358d6c443b7a0"
+          },
+          {
+            "sourcePath": "docs/screenshots/db-catty-sidebar-dark.webp",
+            "sha256": "fa40f73da56576697812c388231244223d5e5593aac74cc2838b5d8937c2785d"
+          },
+          {
+            "sourcePath": "docs/screenshots/db-engines-dark.webp",
+            "sha256": "6c425f50501d81a389471097af20bcf8f89e57ed661fb01aea80a80426d33aac"
+          }
+        ]
+      },
+      "authorSubject": "project:netcatty"
+    },
+    {
+      "id": "com.binaricat.netcatty-monitor",
+      "version": "0.3.0",
+      "repository": "binaricat/netcatty-monitor-plugin",
+      "commit": "c558ac3f2831c6957521b340dde13aa862521cad",
+      "resources": {
+        "readme": {
+          "sourcePath": "README.md",
+          "sha256": "b5ca222120f66991f6f023aaa7b498537350dd8b9e6ddba6df5736199a48ed7c"
+        },
+        "iconLight": {
+          "sourcePath": "assets/plugin-icon-light.png",
+          "sha256": "e6e9dcdc2de2fe068b38f4fc1963e48b67c6a8e3b8a34735065f8debf7a36387"
+        },
+        "iconDark": {
+          "sourcePath": "assets/plugin-icon-dark.png",
+          "sha256": "0b0616b653f735898137bd969d9eb5779f7f2432b7209fa9f32c7a052a93fdd6"
+        },
+        "readmeImages": [
+          {
+            "sourcePath": "docs/screenshots/monitor-fleet-dark.webp",
+            "sha256": "19302437a5d3eaf3317f675ba06ccc16f6671a2e49a99b82616c04dba8a58846"
+          },
+          {
+            "sourcePath": "docs/screenshots/monitor-telemetry-dark.webp",
+            "sha256": "a85357b17c4cb860ec4b15750a976f850e0e28621c0eac11d5e17d74968093bb"
+          },
+          {
+            "sourcePath": "docs/screenshots/monitor-ops-dark.webp",
+            "sha256": "c396992c1da2cebe90348858d6bf603ce7112f2aa4384688ebd6c528e6da6d43"
+          },
+          {
+            "sourcePath": "docs/screenshots/monitor-compare-light.webp",
+            "sha256": "c381745c428453ded2766a7a8e09200bda9e68a14344c1eae8219e458f1e1cb8"
+          }
+        ]
+      },
+      "authorSubject": "project:netcatty"
+    }
+  ],
+  "deliveryVersion": 2,
+  "authors": [
+    {
+      "subject": "project:netcatty",
+      "displayName": "Netcatty",
+      "avatar": {
+        "source": {
+          "kind": "repository",
+          "repository": "binaricat/Netcatty",
+          "commit": "933bc93fc3b3027209955c38f1e30a7daf2e5fc0",
+          "sourcePath": "build/icons/128x128.png"
+        },
+        "sha256": "cc680bf53f845ef999a78f26f874b984fe4f66a8a97a73d9640f57365b3af7d2",
+        "size": 7843,
+        "format": "png"
+      }
+    }
+  ]
+}

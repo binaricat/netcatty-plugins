@@ -27,6 +27,8 @@ jobs:
           sparse-checkout: |
             index.json
             catalog.json
+            v2/index.json
+            v2/catalog.json
           sparse-checkout-cone-mode: false
       - name: Install trusted validator dependencies
         run: python -m pip install --disable-pip-version-check -r trusted/requirements.txt
@@ -38,3 +40,10 @@ jobs:
       - name: Validate main snapshot
         if: github.event_name != 'pull_request'
         run: python trusted/scripts/validate.py --root candidate --download
+      - name: Validate GPUI packages and preserve channel history
+        run: |
+          if [ -f trusted/v2/index.json ]; then
+            python trusted/scripts/validate.py --root candidate/v2 --baseline trusted/v2/index.json --download
+          else
+            python trusted/scripts/validate.py --root candidate/v2 --download
+          fi

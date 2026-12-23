@@ -29,18 +29,29 @@ def verify(root, expected_manifest_sha, registry_commit):
     actual = {p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file() or p.is_symlink()}
     if actual != listed | {'SHA256SUMS'}:
         raise ValueError('Snapshot has missing or unlisted files')
-    pointer = json.loads((root / 'v1/snapshot.json').read_bytes())
-    if pointer['registryCommit'] != registry_commit or pointer['snapshotId'] != digest((root/'delivery.json').read_bytes()):
+    verify_channel(root, listed, registry_commit, 'v1')
+    if 'v2/snapshot.json' in listed:
+        verify_channel(root, listed, registry_commit, 'v2')
+
+
+def verify_channel(root, listed, registry_commit, channel):
+    pointer = json.loads((root/channel/'snapshot.json').read_bytes())
+    aliases = root if channel == 'v1' else root/channel
+    if channel == 'v1' and pointer['registryCommit'] != registry_commit:
+        retained = pathlib.Path(__file__).resolve().parents[1]/'distribution/retained-v1.json'
+        if digest(retained.read_bytes()) == pointer['snapshotId']:
+            registry_commit = json.loads(retained.read_bytes())['registryCommit']
+    if pointer['registryCommit'] != registry_commit or pointer['snapshotId'] != digest((aliases/'delivery.json').read_bytes()):
         raise ValueError('Snapshot provenance mismatch')
     for name in ('catalog', 'index', 'delivery'):
         record = pointer[name]
         path = f"/snapshots/{pointer['snapshotId']}/{name}.json"
-        content = (root / (name + '.json')).read_bytes()
+        content = (aliases / (name + '.json')).read_bytes()
         if record['path'] != path or path.lstrip('/') not in listed or record['sha256'] != digest(content) or record['size'] != len(content):
             raise ValueError('Snapshot pointer does not match verified files')
         if (root / path.lstrip('/')).read_bytes() != content:
             raise ValueError('Snapshot aliases disagree')
-    delivery = json.loads((root/'delivery.json').read_bytes())
+    delivery = json.loads((aliases/'delivery.json').read_bytes())
     if (delivery['registryCommit'] != registry_commit or
             delivery['catalogSha256'] != pointer['catalog']['sha256'] or
             delivery['indexSha256'] != pointer['index']['sha256']):
@@ -83,4 +94,6 @@ if __name__ == '__main__':
     parser.add_argument('--manifest-sha', required=True)
     parser.add_argument('--registry-ref', required=True)
     args = parser.parse_args()
+    if not (args.root/'v2/snapshot.json').is_file():
+        raise ValueError('Missing GPUI channel')
     verify(args.root, args.manifest_sha, args.registry_ref)

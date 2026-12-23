@@ -18,6 +18,16 @@ BOOTSTRAP_PINS = pathlib.Path(__file__).parent / 'fixtures/bootstrap-sources.jso
 
 
 class SnapshotTests(unittest.TestCase):
+    def test_marketplace_channels(self):
+        for directory, api in [('', '>=0.1.'), ('v2', '>=0.2.')]:
+            root = build.ROOT/directory
+            ledger = json.loads((root/'index.json').read_bytes())
+            catalog = json.loads((root/'catalog.json').read_bytes())
+            self.assertEqual(build.validate.validate(ledger), catalog)
+            for entry in catalog:
+                self.assertTrue(entry['manifest']['engines']['api'].startswith(api))
+        self.assertIn('/v2/*', build.HEADERS)
+
     @contextmanager
     def source_pins(self, pins_bytes=None):
         """Isolate fixture inputs without changing the production builder's loader."""
