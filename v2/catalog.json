@@ -1,12 +1,12 @@
 [
   {
     "id": "com.binaricat.netcatty-database",
-    "version": "0.4.0",
+    "version": "0.4.1",
     "name": "Netcatty Database",
     "description": "Enterprise-grade multi-database IDE inside Netcatty covering 113 engine profiles (76 live pure-TS drivers across 13 families incl. SQL, CQL, Redis, MongoDB, Neo4j, Search/Vector, KV, RabbitMQ/Pulsar/MQTT/Kafka + 37 catalog entries), BI Dashboard across 53 engines (SQL/CQL/HTTP-SQL + MongoDB Aggregation), Catty Agent tools, Server Monitor, Users Admin, Data Compare, Mock Data, Data Dictionary/Model Codegen, Global Search, Dolt VC, and Vault SSH tunnels.",
     "author": "Netcatty",
     "repository": "binaricat/netcatty-database-plugin",
-    "commit": "a015df25f1efef3e4640a18693e46831dce347b8",
+    "commit": "6f83f702898115d5815a77dc5229923156c1020e",
     "license": "GPL-3.0-or-later",
     "readme": "README.md",
     "manifest": {
@@ -21,7 +21,7 @@
         "en": "Enterprise-grade multi-database IDE inside Netcatty covering 76 live pure-TS database engines across 13 families (SQL, CQL, Redis, MongoDB, Neo4j, Search/Vector, KV, RabbitMQ/Pulsar/MQTT/Kafka), BI Dashboard across 53 engines (SQL/CQL/HTTP-SQL + MongoDB Aggregation), Catty Agent tools, Server Monitor, Users Admin, Data Compare, Mock Data, Data Dictionary/Model Codegen, Global Search, Dolt VC, and Vault SSH tunnels.",
         "zh-CN": "内置于 Netcatty 的全功能企业级多数据库 IDE，覆盖 76 个跨 13 大协议族原生驱动引擎（含 SQL/CQL/Redis/MongoDB/Neo4j/检索向量/KV/RabbitMQ/Pulsar/MQTT/Kafka），支持 53 种引擎 BI 看板（SQL/CQL/HTTP-SQL + MongoDB 聚合）、Catty Agent 工具、服务监控、用户权限、数据对比、测试数据生成、数据字典与代码生成、全局搜索、Dolt 版本控制与 Vault SSH 隧道。"
       },
-      "version": "0.4.0",
+      "version": "0.4.1",
       "publisher": "binaricat",
       "license": "GPL-3.0-or-later",
       "engines": {
@@ -136,18 +136,18 @@
       }
     },
     "artifact": {
-      "url": "https://github.com/binaricat/netcatty-database-plugin/releases/download/v0.4.0/netcatty-database-0.4.0.ncpkg",
-      "sha256": "a8129d3be736fa486f28fdcc78b41a8c83ca40c9922e1b33891ad6b0768bec3d"
+      "url": "https://github.com/binaricat/netcatty-database-plugin/releases/download/v0.4.1/netcatty-database-0.4.1.ncpkg",
+      "sha256": "58839d0aa96638c9612c90051495ad10e97f38fb5f94d2071068053deee058fb"
     }
   },
   {
     "id": "com.binaricat.netcatty-monitor",
-    "version": "0.3.1",
+    "version": "0.3.2",
     "name": "Netcatty Monitor",
     "description": "Agentless SSH fleet monitoring and server operations workbench inside Netcatty with real-time CPU, memory, disk I/O, network, GPU & thermal charts, live process explorer, systemd/Docker/Podman services & log tails, listening ports, and configurable threshold alerts.",
     "author": "Netcatty",
     "repository": "binaricat/netcatty-monitor-plugin",
-    "commit": "a53c47596af83995c91d5e648ca0e61859ed7996",
+    "commit": "6efbbbe0a59aa536fc15b6158f4069ad73d3aa91",
     "license": "GPL-3.0-or-later",
     "readme": "README.md",
     "manifest": {
@@ -162,7 +162,7 @@
         "en": "Agentless SSH fleet monitoring and server operations workbench inside Netcatty with real-time CPU, memory, disk I/O, network, GPU & thermal charts, live process explorer, systemd/Docker/Podman services & log tails, listening ports, and configurable threshold alerts.",
         "zh-CN": "内置于 Netcatty 的无 Agent SSH 服务器集群监控与运维工作台，提供实时 CPU、内存、磁盘 I/O、网络、GPU 与温度曲线，以及实时进程管理、systemd/Docker/Podman 服务与日志查看、监听端口分析与可配置阈值告警。"
       },
-      "version": "0.3.1",
+      "version": "0.3.2",
       "publisher": "binaricat",
       "license": "GPL-3.0-or-later",
       "homepage": "https://github.com/binaricat/netcatty-monitor-plugin",
@@ -247,8 +247,8 @@
       }
     },
     "artifact": {
-      "url": "https://github.com/binaricat/netcatty-monitor-plugin/releases/download/v0.3.1/netcatty-monitor-0.3.1.ncpkg",
-      "sha256": "0c1a8efa05ab7d12b7c35cb332aab64edeace290e4fe9a8a1bf7f3a3f287edcd"
+      "url": "https://github.com/binaricat/netcatty-monitor-plugin/releases/download/v0.3.2/netcatty-monitor-0.3.2.ncpkg",
+      "sha256": "bc57929f1b85010049e3be57f070bb1005443b8849c69a3c072243fffe0d135a"
     }
   }
 ]
